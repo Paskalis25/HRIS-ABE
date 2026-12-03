@@ -1,58 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AI HRIS (HRIS-ABE)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi Human Resource Information System untuk mengelola rekrutmen, onboarding, administrasi karyawan, dan layanan HR. Agent membantu menyiapkan tindakan dan menjawab pertanyaan berdasarkan dokumen kebijakan. Alur seperti persetujuan shortlist dan penawaran tetap melibatkan pengguna dengan wewenang yang sesuai.
 
-## About Laravel
+## Modul
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Modul | Alur yang tersedia |
+| --- | --- |
+| Data HR | Karyawan, departemen, jabatan, deteksi selisih data, dan persetujuan perubahan data |
+| Rekrutmen dan onboarding | Permintaan lowongan, kandidat, tahapan lamaran, persetujuan shortlist, tugas onboarding, dokumen, dan persetujuan penawaran |
+| Benefit, cuti, dan payroll | Kebijakan benefit, pengajuan dan persetujuan cuti, periode payroll, dan akses slip gaji |
+| Helpdesk HR | Tanya jawab berbasis dokumen kebijakan, riwayat percakapan, tiket, dan eskalasi |
+| Learning dan performance | Rekomendasi kursus berdasarkan kesenjangan skill, pelacakan progres, target, umpan balik, dan persetujuan review |
+| Kasus sensitif dan administrasi | Penugasan kasus, kontrol akses berbasis peran, audit log, pemantauan antrean, dan integrasi Teams/Slack |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Stack** · Laravel 13, Blade, Tailwind CSS, Alpine.js, Vite, dan Spatie Laravel Permission.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Menjalankan secara lokal
 
-## Learning Laravel
+Siapkan PHP **8.4.1+** sesuai versi dependensi di `composer.lock`, Composer 2, Node.js **22.12+**, dan npm. Aktifkan `pdo_sqlite` untuk SQLite lokal dan pengujian, atau `pdo_mysql` untuk MySQL. Composer juga memerlukan ekstensi ZIP atau alat ekstraksi seperti 7-Zip.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Jika PowerShell masih memakai PHP 8.3, pilih PHP yang lebih baru di Laragon, buka ulang terminal, lalu cek `php -v` dan `node -v`. Pada instalasi Laragon dengan PHP 8.5.11 di lokasi berikut, kamu juga bisa mengubah PATH untuk satu sesi PowerShell.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+$env:Path = 'C:\laragon\bin\php\php-8.5.11-Win32-vs17-x64;' + $env:Path
+php -v
+composer check-platform-reqs --lock
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Jika Composer melaporkan ZIP belum tersedia, cek `php --ini`, aktifkan `extension=zip` di `php.ini` yang aktif, lalu cek dengan `php --ri zip`.
 
-## Contributing
+### 1. Siapkan konfigurasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Bila `.env` belum tersedia, salin `.env.example` dari direktori proyek.
 
-## Code of Conduct
+**Windows (PowerShell)**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```
 
-## Security Vulnerabilities
+**macOS/Linux**
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+test -e .env || cp .env.example .env
+```
 
-## License
+Untuk demo lokal tanpa server database, set `DB_CONNECTION=sqlite` dan hapus baris `DB_DATABASE` agar Laravel menggunakan `database/database.sqlite`. Buat file database jika belum ada.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+```
+
+Untuk MySQL, buat database `abe-hris` di server lokal, lalu sesuaikan koneksinya di `.env`.
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=abe-hris
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Gunakan `APP_URL=http://127.0.0.1:8001` dan `MAIL_MAILER=log` untuk setup lokal. Email pengujian ditulis ke log Laravel. Simpan `.env` di luar Git.
+
+### 2. Pasang dependensi dan isi database demo
+
+```bash
+composer install
+npm ci
+```
+
+Jika `APP_KEY` masih kosong, jalankan `php artisan key:generate` sekali. Setelah koneksi database siap, jalankan migrasi dan seeder pada database lokal yang ditujukan untuk demo.
+
+```bash
+php artisan migrate --seed
+npm run build
+php artisan serve --host=127.0.0.1 --port=8001
+```
+
+Buka [halaman login](http://127.0.0.1:8001/login). Untuk mengompilasi ulang aset saat mengedit frontend, jalankan `npm run dev` di terminal kedua. Di PowerShell, gunakan `npm.cmd` jika kebijakan eksekusi memblokir `npm.ps1`.
+
+Jalankan `php artisan queue:work --tries=3` di terminal terpisah untuk memproses pekerjaan latar belakang seperti agent run dan notifikasi.
+
+### Akun demo
+
+Semua akun di bawah menggunakan kata sandi `password` dari seeder dan hanya untuk lingkungan demo lokal.
+
+| Peran | Email |
+| --- | --- |
+| Super Admin | `admin@example.com` |
+| HR Admin | `hr@example.com` |
+| Recruiter | `recruiter@example.com` |
+| Hiring Manager | `hiring@example.com` |
+| Payroll Officer | `payroll@example.com` |
+| Manager | `manager@example.com` |
+| Employee | `employee@example.com` |
+| Learning Coordinator | `learning@example.com` |
+| Case Handler | `case@example.com` |
+
+## AI dan integrasi
+
+- Untuk demo lokal, `LLM_PROVIDER=null` menjalankan alur bawaan tanpa koneksi ke model eksternal.
+- Untuk menghubungkan model eksternal, set `LLM_PROVIDER=http`, lalu isi `LLM_ENDPOINT`, `LLM_MODEL`, dan `LLM_API_KEY` sesuai provider.
+- Slack dan Teams dapat dikonfigurasi dari menu **Integrasi** oleh pengguna dengan izin yang sesuai. Isi `SLACK_SIGNING_SECRET` atau `TEAMS_SIGNING_SECRET` untuk webhook masuk. Untuk notifikasi keluar, koneksi aktif memakai bot token Slack atau URL webhook Teams.
+
+## Pengujian
+
+```bash
+npm run build
+php artisan test
+```
+
+Suite pengujian memakai SQLite in-memory melalui `phpunit.xml`. Endpoint `/up` dapat dipakai untuk memeriksa apakah aplikasi berhasil berjalan.
+
+## Deployment VPS
+
+Gunakan MySQL dan `.env` khusus produksi dengan `APP_ENV=production`, `APP_DEBUG=false`, URL HTTPS, dan kredensial layanan produksi. Arahkan document root Nginx ke `public/`, build aset dengan `npm ci` dan `npm run build`, lalu jalankan `php artisan migrate --force` dan `php artisan db:seed --class=RolePermissionSeeder --force`. Jalankan queue worker dan scheduler sebagai proses yang diawasi. Gunakan seeder akun demo hanya pada database lokal.
+
+Panduan operasional untuk Nginx, Supervisor, backup, dan verifikasi sebelum rilis ada di [Production Readiness](docs/production_readiness.md). Rancangan fitur ada di [dokumen proyek](docs/plan.md).
