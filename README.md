@@ -1,4 +1,4 @@
-# AI HRIS (HRIS-ABE)
+# AI HRIS (AI Integrated Human Resource Information System)
 
 Aplikasi Human Resource Information System untuk mengelola rekrutmen, onboarding, administrasi karyawan, dan layanan HR. Agent membantu menyiapkan tindakan dan menjawab pertanyaan berdasarkan dokumen kebijakan. Alur seperti persetujuan shortlist dan penawaran tetap melibatkan pengguna dengan wewenang yang sesuai.
 
